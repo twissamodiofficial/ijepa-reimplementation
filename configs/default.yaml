@@ -1,0 +1,56 @@
+# Scaled research baseline. Dataset and split protocol are deliberately not chosen yet.
+seed: 0
+model:
+  image_size: 224
+  patch_size: 16
+  in_channels: 3
+  embed_dim: 128
+  depth: 6
+  num_heads: 4
+  predictor_dim: 64
+  predictor_depth: 4
+  mlp_ratio: 4.0
+mask:
+  num_targets: 4
+  target_scale: [0.15, 0.20]
+  target_aspect_ratio: [0.75, 1.5]
+  context_scale: [0.85, 1.0]
+  min_context: 4
+  max_attempts: 100
+data:
+  kind: folder
+  root: null
+  crop_scale: [0.3, 1.0]
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+train:
+  total_steps: 10000
+  batch_size: 64
+  num_workers: 4
+  learning_rate: 0.0003
+  start_learning_rate: 0.00003
+  final_learning_rate: 0.000001
+  warmup_steps: 500
+  weight_decay: 0.04
+  final_weight_decay: 0.4
+  ema_start: 0.996
+  ema_end: 1.0
+  loss: l2
+  grad_clip: null
+  precision: fp32
+  device: auto
+  output_dir: outputs/baseline
+  log_every: 50
+  checkpoint_every: 1000
+evaluation:
+  batch_size: 64
+  num_workers: 4
+  max_batches: null
+  mask_seed: 2026
+  max_features: 2048
+probe:
+  total_steps: 1000
+  batch_size: 256
+  learning_rate: 0.003
+  weight_decay: 0.0
+  eval_every: 100

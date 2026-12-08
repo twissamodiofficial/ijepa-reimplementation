@@ -1,0 +1,31 @@
+# CPU integration check only. Synthetic metrics do not measure representation quality.
+seed: 0
+model:
+  image_size: 32
+  patch_size: 4
+  embed_dim: 32
+  depth: 2
+  num_heads: 4
+  predictor_dim: 16
+  predictor_depth: 2
+data:
+  kind: synthetic
+  synthetic_size: 16
+  synthetic_classes: 4
+train:
+  total_steps: 4
+  warmup_steps: 1
+  batch_size: 4
+  num_workers: 0
+  device: cpu
+  output_dir: outputs/smoke
+  log_every: 1
+  checkpoint_every: 2
+evaluation:
+  batch_size: 4
+  num_workers: 0
+  max_features: 16
+probe:
+  total_steps: 8
+  batch_size: 8
+  eval_every: 4

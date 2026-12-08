@@ -1,0 +1,27 @@
+# Paper Appendix A.1 model/optimizer reference. Not an ImageNet reproduction protocol.
+# 15/600 epochs is translated to a 2.5% step warmup. Final budget/data remain placeholders.
+seed: 0
+model:
+  image_size: 224
+  patch_size: 16
+  embed_dim: 768
+  depth: 12
+  num_heads: 12
+  predictor_dim: 384
+  predictor_depth: 6
+data:
+  kind: folder
+  root: null
+train:
+  total_steps: 100000
+  warmup_steps: 2500
+  batch_size: 2048
+  learning_rate: 0.001
+  start_learning_rate: 0.0001
+  final_learning_rate: 0.000001
+  weight_decay: 0.04
+  final_weight_decay: 0.4
+  ema_start: 0.996
+  ema_end: 1.0
+  loss: l2
+  output_dir: outputs/paper_vit_b16
